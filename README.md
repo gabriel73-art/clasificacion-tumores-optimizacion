@@ -8,6 +8,8 @@ once algoritmos, se compararon entrenando una red convolucional sin preentrenar 
 programación de la tasa de aprendizaje y la optimización bayesiana de hiperparámetros, y el modelo final se integró en
 una **aplicación web** que compara dos modelos.
 
+[![Probar la app en Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Probar%20la%20app-Hugging%20Face-yellow)](https://huggingface.co/spaces/gmartinez96/ProyectoFinal)
+
 ![La aplicación web clasificando una resonancia](docs/img/app_funcionando.png)
 
 ---
@@ -16,10 +18,10 @@ una **aplicación web** que compara dos modelos.
 
 - [Resultados principales](#resultados-principales)
 - [Estructura del repositorio](#estructura-del-repositorio)
-- [Inicio rápido](#inicio-rápido)
+- [Probar la aplicación](#probar-la-aplicación)
 - [Tutoriales](#tutoriales)
 - [Las cinco etapas del proyecto](#las-cinco-etapas-del-proyecto)
-- [Entregas y video](#entregas-y-video)
+- [Entregas semanales](#entregas-semanales)
 
 ---
 
@@ -40,7 +42,7 @@ una **aplicación web** que compara dos modelos.
 ## Estructura del repositorio
 
 ```
-├── app/                        Aplicación web (Gradio)
+├── app/                        Aplicación web (Gradio), publicada en Hugging Face Spaces
 │   ├── app.py
 │   └── requirements.txt
 ├── notebooks/                  Un notebook de Google Colab por etapa, con sus resultados
@@ -48,22 +50,24 @@ una **aplicación web** que compara dos modelos.
 │   ├── semana2/                Comparación de optimizadores (ResNet-18 desde cero)
 │   ├── semana3/                Caso convexo: GD, gradiente conjugado, L-BFGS y Newton
 │   ├── semana4/                Programación de η, búsqueda de hiperparámetros, errores clínicos
-│   └── semana5/                Modelos finales, comparación y lanzamiento de la app
+│   └── semana5/                Modelos finales y comparación
 ├── modelo_referencia/
 │   └── train_resnet50.py       ResNet-50 preentrenada (transfer learning)
-├── entregas/                   Informes semanales, informe final, presentación y guion
+├── entregas/                   Informes de las entregas semanales
 └── docs/                       Tutoriales e imágenes
 ```
 
 ---
 
-## Inicio rápido
+## Probar la aplicación
 
-La forma más sencilla de probar todo es **Google Colab**, sin instalar nada:
+La aplicación está publicada en **Hugging Face Spaces** y se usa directamente desde el navegador, sin instalar nada:
 
-1. Abre el notebook de la semana 5: [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana5/Semana5_Colab.ipynb)
-2. Configura tus credenciales de Kaggle y activa la GPU ([ver cómo](docs/tutorial_notebooks.md#2-credenciales-de-kaggle)).
-3. *Entorno de ejecución → Ejecutar todas.* Al final aparece un enlace `https://….gradio.live` con la aplicación funcionando.
+### 👉 [https://huggingface.co/spaces/gmartinez96/ProyectoFinal](https://huggingface.co/spaces/gmartinez96/ProyectoFinal)
+
+1. Abre el enlace (si el Space estaba inactivo, tarda unos segundos en despertar).
+2. Sube una resonancia magnética cerebral y pulsa **Clasificar**.
+3. Compara la predicción de los dos modelos. Más detalles en el [tutorial de la aplicación](docs/tutorial_app.md).
 
 ---
 
@@ -71,7 +75,7 @@ La forma más sencilla de probar todo es **Google Colab**, sin instalar nada:
 
 | Tutorial | Qué explica |
 |---|---|
-| [**Instalación y uso de la aplicación**](docs/tutorial_app.md) | Cómo ejecutar la app en Colab, en tu ordenador o en Hugging Face Spaces, y cómo usarla paso a paso |
+| [**Uso de la aplicación**](docs/tutorial_app.md) | Cómo funciona la app por dentro y cómo usarla paso a paso en Hugging Face |
 | [**Ejecución de los notebooks**](docs/tutorial_notebooks.md) | Cómo abrir los notebooks en Colab, configurar Kaggle y la GPU, y qué genera cada uno |
 
 ---
@@ -84,7 +88,7 @@ La forma más sencilla de probar todo es **Google Colab**, sin instalar nada:
 | **2** | Los 7 optimizadores entrenando una ResNet-18 desde cero (*LR range test* + 3 semillas) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana2/Semana2_Colab.ipynb) | 20–40 min, GPU |
 | **3** | Problema convexo (regresión logística sobre características de una ResNet-50 congelada): descenso de gradiente, gradiente conjugado, L-BFGS y Newton | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana3/Semana3_Colab.ipynb) | 5–10 min, GPU |
 | **4** | Programación de la tasa de aprendizaje, búsqueda aleatoria frente a optimización bayesiana (TPE) y análisis de falsos negativos | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana4/Semana4_Colab.ipynb) | 25–35 min, GPU |
-| **5** | Modelo final desde cero, ResNet-50 preentrenada, comparación y aplicación web | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana5/Semana5_Colab.ipynb) | 30–40 min, GPU |
+| **5** | Modelo final desde cero, ResNet-50 preentrenada y comparación de los dos modelos | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gabriel73-art/clasificacion-tumores-optimizacion/blob/main/notebooks/semana5/Semana5_Colab.ipynb) | 30–40 min, GPU |
 
 Cada carpeta `notebooks/semanaN/resultados/` contiene las figuras y tablas de la ejecución usada en los informes.
 
@@ -101,7 +105,7 @@ Cada carpeta `notebooks/semanaN/resultados/` contiene las figuras y tablas de la
 
 ---
 
-## Entregas y video
+## Entregas semanales
 
 | Documento | Archivo |
 |---|---|
@@ -109,8 +113,5 @@ Cada carpeta `notebooks/semanaN/resultados/` contiene las figuras y tablas de la
 | Entrega II – Comparación de optimizadores | [PDF](entregas/Entrega_II_Proyecto_MEMAD.pdf) |
 | Entrega III – Caso convexo | [PDF](entregas/Entrega_III_Proyecto_MEMAD.pdf) |
 | Entrega IV – Programación de η e hiperparámetros | [PDF](entregas/Entrega_IV_Proyecto_MEMAD.pdf) |
-| **Informe final** | [PDF](entregas/Informe_Final_Proyecto_MEMAD.pdf) |
-| **Presentación** | [PPTX](entregas/Presentacion_Final_MEMAD.pptx) |
-| Guion del video | [PDF](entregas/Guion_Video_MEMAD.pdf) |
 
 > ⚠️ Proyecto académico. Los modelos **no son una herramienta de diagnóstico médico**.

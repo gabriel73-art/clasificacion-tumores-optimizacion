@@ -61,7 +61,7 @@ notebook de la semana 1 no necesita GPU.
 | **2** | Comparar los 7 optimizadores entrenando una ResNet-18 desde cero, con la tasa elegida por *LR range test* y 3 semillas | Curva del *LR range test*, curvas de aprendizaje y tabla de media ± desviación | Sí | 20–40 min |
 | **3** | Problema convexo: regresión logística sobre características de una ResNet-50 congelada, resuelta con GD, gradiente conjugado, L-BFGS y Newton | Curvas de convergencia, tasas empíricas frente a teóricas y tabla de Newton | Sí (solo para extraer características) | 5–10 min |
 | **4** | Programaciones de η, búsqueda aleatoria frente a TPE (Optuna) y análisis de falsos negativos | Curvas por programación, "mejor valor frente a número de pruebas", umbral de decisión | Sí | 25–35 min |
-| **5** | Entrenar los modelos finales, compararlos y abrir la aplicación web | Comparación de modelos, matrices de confusión, los dos `.pth` y el enlace de la app | Sí | 30–40 min |
+| **5** | Entrenar los modelos finales y compararlos | Comparación de modelos, matrices de confusión y los dos `.pth` que usa la app de Hugging Face | Sí | 30–40 min |
 
 Los resultados de la ejecución usada en los informes están en `notebooks/semanaN/resultados/`. Al volver a ejecutar, los
 números pueden variar ligeramente porque algunas operaciones de la GPU no son totalmente deterministas.
