@@ -1,0 +1,6 @@
+*.pth
+*.pt
+__pycache__/
+.ipynb_checkpoints/
+brain_tumor_data/
+resultados_semana*/
