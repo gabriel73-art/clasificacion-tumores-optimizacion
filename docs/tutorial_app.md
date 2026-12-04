@@ -107,7 +107,8 @@ MODEL_RESNET50=/ruta/brain_tumor_resnet50.pth MODEL_DESDE_CERO=/ruta/modelo_desd
 Para tener la aplicación siempre disponible en internet, gratis:
 
 1. Crea una cuenta en [huggingface.co](https://huggingface.co) y pulsa **New → Space**.
-2. Elige un nombre, el SDK **Gradio** y el hardware gratuito **CPU basic**.
+2. Elige un nombre y el SDK **Gradio**. Como hardware, la app funciona tanto con **CPU basic** como con **ZeroGPU**
+   (la GPU compartida gratuita): `app.py` ya marca la función de predicción con `@spaces.GPU`, como exige ZeroGPU.
 3. En la pestaña **Files** del Space, sube `app/app.py`, `app/requirements.txt` y los dos archivos `.pth`.
 4. El Space se construye solo en unos minutos y queda disponible en `https://huggingface.co/spaces/<usuario>/<nombre>`.
 
@@ -140,4 +141,5 @@ En el ejemplo de la imagen, ante una resonancia con un tumor de hipófisis, la R
 | Solo aparece la predicción de un modelo | Falta uno de los dos `.pth`; la app funciona con el que encuentre. |
 | El enlace `gradio.live` ya no funciona | El entorno de Colab se cerró. Vuelve a ejecutar la última celda del notebook para obtener un enlace nuevo. |
 | La celda de la app no termina nunca | Es normal: queda ejecutándose mientras la app está abierta. Para cerrarla, pulsa el botón de detener de la celda. |
+| `No @spaces.GPU function detected` | El Space usa ZeroGPU con una versión antigua de `app.py`. Sube el `app.py` actual de este repositorio. |
 | `ModuleNotFoundError: gradio` | Ejecuta `pip install -r requirements.txt` (o `!pip install -q gradio` en Colab). |
